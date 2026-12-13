@@ -272,4 +272,20 @@ At completion, provide:
 
 Do not claim completion because files exist. Completion requires actual investigation and evidence.
 
+
+## 12. Explicit public/open-source reference shortlist
+
+The open-source assessment must cover every shortlisted reference below, not just a subset:
+
+- RepoSwarm — `reposwarm/reposwarm`
+- Mira — `miracodeai/mira`
+- CodeBoarding — `https://github.com/CodeBoarding/CodeBoarding`
+- Context Mode — `https://github.com/mksglu/context-mode`
+- Graphify
+- Ponytail
+- GitNexus
+- Limoxel
+
+For Graphify, Ponytail, GitNexus and Limoxel, resolve the canonical public repository from the project name and prior shortlist context. Verify the owner, repository URL and exact commit/tag inspected; do not guess or conflate similarly named projects. If canonical identity cannot be established, record the ambiguity as an explicit blocker and continue with the others. Assess each project independently for architecture, repository/code understanding, graph/dependency intelligence, context management, retrieval, provenance, incremental updates, evaluation, security, maintenance and license. Compare each with the existing internal RAG/KB and the ESI requirements. Do not copy, vendor or integrate source code.
+
 **Begin with discovery. Continue autonomously through the entire mission.**
