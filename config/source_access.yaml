@@ -1,0 +1,13 @@
+# Public status template only. Keep endpoints, IDs, credentials and URLs private.
+sources:
+  - {id: source_code, status: pending}
+  - {id: git_history, status: pending}
+  - {id: bitbucket_cloud_prs_reviews, status: pending}
+  - {id: existing_rag_apis, status: pending}
+  - {id: indexed_kb_data, status: pending}
+  - {id: jira, status: pending}
+  - {id: architecture_docs, status: pending}
+  - {id: automated_tests, status: pending}
+  - {id: incidents_logs, status: pending}
+  - {id: slack_teams, status: pending}
+allowed_status: [accessible, partially_accessible, inaccessible, not_applicable, pending]

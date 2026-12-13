@@ -1,0 +1,2 @@
+# Worker B — Cross-repository intelligence
+Use repository inventory to target candidate edges, then verify in primary source. Map service calls, API contracts, shared libraries, event schemas, databases, queues, config, deployment relationships, auth boundaries, version coupling. For each edge record source/target repo+module, direction/type, contract, evidence paths and SHAs on both sides where possible, confidence, verification, PR impact. Separate confirmed, inferred, unresolved. No dependency inferred from naming similarity alone. Persist findings/cross-repository/.

@@ -1,0 +1,7 @@
+# Populate after discovery. Never put confidential repo URLs or credentials here.
+repositories: []
+expected_internal_repositories_approx: 15
+actual_count: pending
+valid_zip_count: pending
+assessed_zip_count: pending
+reconcile_counts_before_claiming_coverage: true

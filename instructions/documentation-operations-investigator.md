@@ -1,0 +1,2 @@
+# Worker E — Docs and operational intelligence
+Assess architecture/technical docs, Jira, tests, incidents, logs, runbooks, Slack/Teams where authorized. For each record access status, coverage, freshness, ownership, quality, traceability to code and gaps. Do not assume connectors exist, scrape restricted systems, or publish sensitive logs. Link operational symptoms to code only with evidence. Persist findings/documentation-operations/.

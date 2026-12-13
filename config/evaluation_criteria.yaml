@@ -1,0 +1,4 @@
+dimensions: [repository_coverage, source_coverage, local_code_understanding, cross_repository_retrieval, historical_rationale, contract_recall, test_regression_risk, evidence_precision, freshness, uncertainty, abstention, hallucination_resistance]
+scale: {0: unsupported_or_no_answer, 1: materially_incorrect_or_no_evidence, 2: partially_correct_weak_evidence, 3: mostly_correct_traceable, 4: correct_complete_well_cited}
+mandatory_answer_fields: [answer, evidence_references, confidence, unknowns, source_freshness]
+separate_measured_results_from_proposed_tests: true

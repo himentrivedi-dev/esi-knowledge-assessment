@@ -1,0 +1,23 @@
+mission:
+  name: ESI knowledge assessment
+  objective: evidence_backed_engineering_context_for_pr_reviews
+  mode: investigation_only
+  approximate_internal_repository_count: 15
+  existing_knowledge_base: true
+  default: assess_and_reuse_before_rebuilding
+execution:
+  workstreams: [A, B, C, D, E, F, G]
+  parallelism: only_if_genuinely_supported
+  worker_summary_max_words: 500
+  checkpoint_after_each_batch: true
+zip_inputs:
+  directory: discover_in_current_workspace
+  analyze_all_valid_archives: true
+  infer_repo_name_from_contents: true
+  preserve_original_archives: true
+  inspect_git_metadata: true
+privacy:
+  repository_visibility: public
+  commit_confidential_evidence: false
+  upload_company_source_externally: false
+  commit_secrets: false

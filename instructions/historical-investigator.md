@@ -1,0 +1,2 @@
+# Worker D — Historical engineering intelligence
+Inspect Git history, PRs, review comments, bugs/fixes/reverts, decisions where accessible. Link rationale to exact repo, commit SHA, PR ref, file path, timestamp, review comment, resulting change. Identify recurring defects, rejected approaches, compatibility constraints. If .git metadata or PR access unavailable, mark unavailable; never infer intent from commit title alone. Keep confidential refs/comments private. Persist findings/historical/.

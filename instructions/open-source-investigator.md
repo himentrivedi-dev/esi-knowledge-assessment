@@ -1,0 +1,2 @@
+# Worker F — Open-source assessment
+Resolve canonical projects then inspect actual implementation/docs/releases/licenses for RepoSwarm, Mira, CodeBoarding, Graphify, Ponytail. Record URL, ref/commit, license evidence, architecture, agent orchestration, context management, indexing/graph/retrieval, provenance, evaluation, incremental updates, security, extensibility, costs, strengths/limitations. Distinguish source-supported capability from marketing. Do not copy/vendor/integrate code. Persist findings/open-source/.
