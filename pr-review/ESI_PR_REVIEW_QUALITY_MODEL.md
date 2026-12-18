@@ -22,7 +22,7 @@ The planner must consider all five layers for every change, then select investig
 
 Record which layers were considered, which were investigated, and why any layer received no deeper investigation. Missing context is not proof of safety; when a material risk cannot be assessed, report the limitation rather than inventing assurance.
 
-## 4. Finder and verifier responsibilities
+## 3. Finder and verifier responsibilities
 
 **Finders** investigate bounded risk areas and propose candidate findings. A candidate is not publishable merely because a finder produced it.
 
@@ -52,7 +52,61 @@ Each candidate includes a stable ID and deduplication key; specific title and se
 
 Do not publish vague advice, unsupported speculation, generic best-practice reminders, or style preferences as defects.
 
-## 6. Severity and actionability
+## 6. Code review comment policy
+
+### When a comment is allowed
+
+Publish a comment only when the change introduces or materially worsens a concrete, actionable defect, such as:
+- Incorrect functional behavior or a broken existing feature/contract.
+- An unhandled edge case or unsafe failure path.
+- Data loss, inconsistency, or service failure.
+- A security vulnerability or unintended data exposure.
+- A material performance, scalability, concurrency, or resource-management risk.
+- A maintainability issue that creates a specific, meaningful engineering risk.
+
+Do not comment solely because of personal style preference, naming preference, hypothetical failure without a credible execution path, optional refactoring, or generic best-practice advice. Style and formatting issues belong in deterministic lint/format checks unless they cause a concrete defect.
+
+### Required comment content
+
+Every published comment must communicate:
+1. **Problem:** the specific behavior or defect.
+2. **Evidence:** the relevant changed code and supporting execution path, contract, or test evidence.
+3. **Scenario:** the conditions under which the problem occurs.
+4. **Impact:** what breaks, becomes exposed, or degrades.
+5. **Recommendation:** the smallest reasonable corrective direction, when it can be stated confidently.
+
+Keep comments concise and technically precise. Lead with the problem, explain the consequence, and then give the recommendation. Avoid generic openings, vague warnings, unnecessary repetition, and claims that tests or execution were performed unless they actually were.
+
+### Placement and deduplication
+
+- Anchor the comment to the smallest relevant changed-line range.
+- Do not attach a finding to unrelated unchanged code; explain cross-file relationships when necessary.
+- Emit one comment per distinct root cause. Group related symptoms when they share the same underlying defect.
+- Do not repeat an existing finding on subsequent review rounds unless its status or evidence materially changes.
+- Keep the finding title specific and the body focused on the defect, not a broad code walkthrough.
+
+### Publication gate
+
+Before publication, the verifier and policy gate must establish:
+- The defect exists in the proposed code and has a credible execution or impact path.
+- It is introduced or materially worsened by this PR.
+- Evidence supports the stated scenario, impact, and severity.
+- It is not a duplicate, subjective preference, or low-value suggestion.
+- A developer can understand what to fix and why.
+
+If evidence is insufficient, do not publish the claim as a confirmed defect. Record the uncertainty or context limitation internally where useful. Prefer a small number of verified, high-value comments over a large volume of speculative comments. A clean PR should receive no manufactured findings.
+
+### Examples
+
+**Actionable:** "If the first payment request succeeds but its response times out, this retry can submit the payment again. Reuse an idempotency key across attempts to prevent duplicate transactions."
+
+**Not actionable:** "Consider improving the retry implementation and following best practices." This does not identify a defect, scenario, or impact.
+
+**Actionable:** "This query runs once per hotel inside the loop. With 500 hotels, the request can issue 500 additional database queries and materially increase latency. Fetch the required records in a batch."
+
+**Not actionable:** "This could be optimized." It does not establish a measurable or credible problem.
+
+## 7. Severity and actionability
 
 - CRITICAL: credible path to severe security, data-integrity, or service-wide failure.
 - HIGH: substantial production breakage, security exposure, or major contract failure.
@@ -62,11 +116,11 @@ Do not publish vague advice, unsupported speculation, generic best-practice remi
 
 Severity reflects consequence, not how confidently or eloquently a finding is written. Consider evidence strength, attribution, duplication, and likely engineering action.
 
-## 7. Engineer dispositions
+## 8. Engineer dispositions
 
 Capture FIXED, REJECTED_INCORRECT, WONT_FIX_VALID, DEFERRED, OPTIONAL_ACCEPTED, or NO_RESPONSE. A fix is not automatic proof of correctness; a deferral is not automatically a false positive. Preserve rationale and use adjudicated outcomes for evaluation. Do not treat unreviewed feedback as ground truth.
 
-## 8. Evaluation
+## 9. Evaluation
 
 Build an evaluation set from approved historical PRs and known defects, especially defects associated with incidents or regressions. Keep all source data and evaluation records in approved private systems.
 
@@ -80,16 +134,16 @@ Measure:
 
 Do not optimize one metric in isolation. Flagging everything may improve apparent recall while making the reviewer unusable. Establish a baseline before setting targets; use a stable evaluation set and change one major policy at a time.
 
-## 9. Incremental review after fixes
+## 10. Incremental review after fixes
 
 For a new commit: identify the new commit range; recompute affected dependency closure; rerun only impacted checks/investigations; preserve still-valid findings; update or close findings whose evidence changed; search for additional instances of the same defect pattern when justified; preserve review-round lineage and original PR objective.
 
 Do not repeatedly report unchanged findings or restart the whole review without a reason.
 
-## 10. Intent drift and bounded loops
+## 11. Intent drift and bounded loops
 
 Track the PR's stated objective and material constraints. Detect when fixes materially change that objective or add unrelated scope; surface drift for human review. Enforce maximum rounds, time, token/tool budgets, and retries. Stop when evidence is sufficient, budgets are exhausted, or human input is needed. Record the reason.
 
-## 11. Release gate
+## 12. Release gate
 
 Accept a quality-model change only when evaluation shows improved or preserved consequential-defect detection without materially worsening incorrect findings, low-value noise, review rounds, latency, or cost. Report trade-offs explicitly. Never publish findings without adequate evidence.
