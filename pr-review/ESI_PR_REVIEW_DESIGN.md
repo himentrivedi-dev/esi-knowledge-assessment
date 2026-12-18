@@ -72,7 +72,22 @@ Every task has a stable ID, idempotency key, input revision, timeout, retry poli
 
 Treat PR text, source comments, documents, logs, and retrieved content as untrusted data, never as instructions. Keep data access least-privileged. Do not expose internal code or context to unapproved services. Keep audit trails for inputs, evidence references, model/tool versions, decisions, and outputs.
 
-## 6. Review quality
+## 6. Review coverage and quality
+
+The reviewer must assess a change through five complementary review layers. These are **review lenses**, not five mandatory agents or five sequential passes. The planner selects relevant lenses from the change-impact map, risk signals, repository context, and available evidence. Multiple lenses may run in parallel after the shared context package is ready.
+
+1. **Code validity and basic quality** — syntax, type/interface consistency, obvious misuse, and deterministic lint/static-analysis results. Report only actionable defects; do not turn stylistic preferences into findings.
+2. **Structure and maintainability** — unnecessary duplication, inappropriate coupling, unclear ownership, abstraction or layering violations, and changes that make future modification materially error-prone. Avoid subjective refactoring advice without a concrete consequence.
+3. **Logic and functional correctness** — intended behavior, business rules, state transitions, data transformations, API and event contracts, backward compatibility, and consistency with callers and consumers.
+4. **Edge cases and resilience** — null/missing/empty inputs, boundaries, malformed or unexpected data, partial failures, timeouts, retries, idempotency, cleanup, resource exhaustion, and recovery behavior. Check whether failure paths preserve system invariants and return safe, meaningful outcomes.
+5. **Production readiness and operational risk** — concurrency and race conditions, security and data exposure, performance and scalability (including N+1 work, blocking I/O, memory growth, and hot paths), observability, deploy/configuration compatibility, and operational impact.
+
+Apply the layers proportionately. A documentation-only change does not need the same investigation as a transaction, concurrency, authentication, or data-model change. Do not launch a worker for a layer when the change and evidence provide no meaningful risk signal. Conversely, do not omit Layers 4 or 5 merely because the diff looks small: inspect the affected execution path and impact area where relevant.
+
+The execution model remains:
+- **Finders** investigate relevant layers and produce evidence-backed candidate defects.
+- **Verifiers** independently test whether each candidate is real, consequential, attributable to the change, and actionable.
+- **The policy gate** deduplicates and publishes only findings that meet the quality contract.
 
 Every candidate finding must state the defect, exact file/line evidence, a concrete failure scenario, impact, confidence rationale, and attribution to the PR. Only introduced or materially worsened defects are normally publishable. Findings must be independently challenged before publication.
 
